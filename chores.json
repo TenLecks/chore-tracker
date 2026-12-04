@@ -1,14 +1,14 @@
 {
   "v": 1,
-  "updatedAt": "2026-12-04T11:56:30.108Z",
+  "updatedAt": "2026-12-04T12:26:57.136Z",
   "nextId": 15,
   "chores": [
     {
       "id": 1,
-      "name": "Clean the bathtub & shower",
+      "name": "Clean the bathtub, shower & bathroom sinks",
       "room": "Bathroom",
       "cadence": 7,
-      "lastDone": "2026-11-25T22:00:00.000Z",
+      "lastDone": "2026-11-26T22:00:00.000Z",
       "doneThisVisit": false,
       "doneBy": null
     },
@@ -23,7 +23,7 @@
     },
     {
       "id": 4,
-      "name": "Clean toilets & bathroom sinks",
+      "name": "Clean the toilets",
       "room": "Bathroom",
       "cadence": 7,
       "lastDone": "2026-11-26T22:00:00.000Z",

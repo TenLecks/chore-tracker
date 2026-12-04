@@ -119,6 +119,7 @@
       .actions{grid-column:1 / -1;display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
       .btn-done{background:var(--green);color:var(--on-green);border:0;border-radius:10px;padding:10px 20px;font-weight:700;min-height:2.75rem}
       .btn-undo{background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;min-height:2.75rem}
+      .btn-delete{background:transparent;color:var(--red);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;min-height:2.75rem}
       .done-note{grid-column:1 / -1;font-size:.9rem;color:var(--green);font-weight:600}
       .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px 18px;text-align:center;color:var(--soft)}
 
@@ -152,6 +153,7 @@
 
       form.add{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
       form.add label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600;color:var(--soft)}
+      form.add label[hidden]{display:none}
       form.add input,form.add select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
       form.add .wide{grid-column:1 / -1}
       form.add button{grid-column:1 / -1;background:var(--green);color:var(--on-green);border:0;border-radius:10px;padding:11px;font-weight:700}
@@ -209,7 +211,7 @@
         </div>
         <button type="button" class="btn-gear" id="btnSettings" aria-label="Open settings" aria-haspopup="dialog" aria-controls="settingsPanel" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
       </div>
-      <p class="lede">The regular jobs for you and Oren, on their normal rhythm. Mark one done and its clock restarts.</p>
+      <p class="lede">The regular jobs and one-off tasks for you and Oren. Mark a repeating chore done and its clock restarts; a one-time chore is finished for good.</p>
 
       <div class="summary" role="group" aria-label="Summary">
         <div><div class="num alert" id="sumDue">–</div><div class="lbl">Need doing now</div></div>
@@ -229,7 +231,8 @@
 
       <nav class="tabs" role="tablist" aria-label="Chore views">
         <button type="button" role="tab" id="tab-today" data-tab="today" aria-selected="true" aria-controls="panel-today">Today <span class="count" id="countToday">0</span></button>
-        <button type="button" role="tab" id="tab-all" data-tab="all" aria-selected="false" aria-controls="panel-all">All chores <span class="count" id="countAll">0</span></button>
+        <button type="button" role="tab" id="tab-repeating" data-tab="repeating" aria-selected="false" aria-controls="panel-repeating">Repeating <span class="count" id="countRepeating">0</span></button>
+        <button type="button" role="tab" id="tab-once" data-tab="once" aria-selected="false" aria-controls="panel-once">One-time <span class="count" id="countOnce">0</span></button>
         <button type="button" role="tab" id="tab-history" data-tab="history" aria-selected="false" aria-controls="panel-history">History <span class="count" id="countHistory">0</span></button>
       </nav>
 
@@ -238,9 +241,14 @@
         <div class="list" id="listToday"></div>
       </section>
 
-      <section class="panel" id="panel-all" role="tabpanel" aria-labelledby="tab-all" hidden>
-        <p class="panel-intro">Every chore on the list, soonest due first.</p>
-        <div class="list" id="listAll"></div>
+      <section class="panel" id="panel-repeating" role="tabpanel" aria-labelledby="tab-repeating" hidden>
+        <p class="panel-intro">Every recurring chore, soonest due first. Mark one done and its clock restarts.</p>
+        <div class="list" id="listRepeating"></div>
+      </section>
+
+      <section class="panel" id="panel-once" role="tabpanel" aria-labelledby="tab-once" hidden>
+        <p class="panel-intro">One-off tasks with a due date. Mark one done and it&rsquo;s finished for good — or delete it if it&rsquo;s no longer needed.</p>
+        <div class="list" id="listOnce"></div>
       </section>
 
       <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
@@ -261,10 +269,16 @@
 
         <section class="block" aria-labelledby="addH">
           <h3 id="addH">Add a chore</h3>
-          <p>Anything else on a regular rhythm? Give it a name, a room, and how often it needs doing.</p>
+          <p>A regular job, or a one-off like picking something up? Repeating chores get a rhythm; one-time chores get a due date and are finished for good once they&rsquo;re done.</p>
           <form class="add" id="addForm">
             <label class="wide">Chore name
-              <input type="text" id="fName" required maxlength="70" placeholder="e.g. Clean the oven" />
+              <input type="text" id="fName" required maxlength="70" placeholder="e.g. Pick up the parcel" />
+            </label>
+            <label>Type
+              <select id="fType">
+                <option value="repeating">Repeating</option>
+                <option value="once">One-time</option>
+              </select>
             </label>
             <label>Room / area
               <select id="fRoom">
@@ -272,8 +286,11 @@
                 <option>Living areas</option><option>Whole home</option><option>Utility</option>
               </select>
             </label>
-            <label>Every &hellip; days
+            <label id="fDaysWrap">Every &hellip; days
               <input type="number" id="fDays" required min="1" max="365" value="7" />
+            </label>
+            <label id="fDueWrap" hidden>Due date
+              <input type="date" id="fDue" />
             </label>
             <button type="submit">Add chore</button>
           </form>
@@ -352,6 +369,8 @@
         ];
         chores.forEach(function (c, i) {
           c.id = i + 1;
+          c.type = "repeating";
+          c.dueDate = null;
           c.lastDone = new Date(today.getTime() - c.ago * DAY);
           c.doneThisVisit = false;
           c.doneBy = null;
@@ -366,7 +385,8 @@
         var ghPollTimer = null;
 
         var listTodayEl = document.getElementById("listToday");
-        var listAllEl = document.getElementById("listAll");
+        var listRepeatingEl = document.getElementById("listRepeating");
+        var listOnceEl = document.getElementById("listOnce");
         var logEl = document.getElementById("log");
         var logEmpty = document.getElementById("logEmpty");
         var toastEl = document.getElementById("toast");
@@ -377,6 +397,9 @@
         document.getElementById("dateLine").textContent = dateFmt.format(new Date());
 
         function daysUntilDue(c) {
+          if (c.type === "once") {
+            return Math.round((c.dueDate.getTime() - today.getTime()) / DAY);
+          }
           var next = c.lastDone.getTime() + c.cadence * DAY;
           return Math.round((next - today.getTime()) / DAY);
         }
@@ -422,9 +445,13 @@
           var left = document.createElement("div");
           var h = document.createElement("h3"); h.textContent = c.name;
           var meta = document.createElement("div"); meta.className = "meta";
-          meta.innerHTML = "<b>" + escapeHtml(c.room) + "</b> · " + cadenceText(c.cadence) +
-            " · Last done " + agoText(c) + " (" + shortFmt.format(c.lastDone) + ")" +
-            " · Next due " + shortFmt.format(new Date(c.lastDone.getTime() + c.cadence * DAY));
+          if (c.type === "once") {
+            meta.innerHTML = "<b>" + escapeHtml(c.room) + "</b> · One-time · Due " + shortFmt.format(c.dueDate);
+          } else {
+            meta.innerHTML = "<b>" + escapeHtml(c.room) + "</b> · " + cadenceText(c.cadence) +
+              " · Last done " + agoText(c) + " (" + shortFmt.format(c.lastDone) + ")" +
+              " · Next due " + shortFmt.format(new Date(c.lastDone.getTime() + c.cadence * DAY));
+          }
           left.appendChild(h); left.appendChild(meta);
           var pill = document.createElement("span");
           pill.className = "pill " + st.key; pill.textContent = st.label;
@@ -447,6 +474,13 @@
             btn.setAttribute("aria-label", "Mark done: " + c.name);
             btn.addEventListener("click", function () { markDone(c); });
             actions2.appendChild(btn);
+            if (c.type === "once") {
+              var del = document.createElement("button");
+              del.type = "button"; del.className = "btn-delete"; del.textContent = "Delete";
+              del.setAttribute("aria-label", "Delete one-time chore: " + c.name);
+              del.addEventListener("click", function () { deleteChore(c); });
+              actions2.appendChild(del);
+            }
             card.appendChild(actions2);
           }
           return card;
@@ -490,11 +524,15 @@
           var todayItems = chores.filter(function (c) {
             return c.doneThisVisit || daysUntilDue(c) <= 7;
           }).sort(byDue);
+          var repeatingItems = chores.filter(function (c) { return c.type !== "once"; }).sort(byDue);
+          var onceItems = chores.filter(function (c) { return c.type === "once"; }).sort(byDue);
           fillList(listTodayEl, todayItems, "Nothing due in the next 7 days — everything is on schedule.");
-          fillList(listAllEl, sortedAll, "Nothing to show in this view.");
+          fillList(listRepeatingEl, repeatingItems, "No repeating chores yet — add one from Settings.");
+          fillList(listOnceEl, onceItems, "No one-time chores right now — add one from Settings when a one-off job comes up.");
 
           document.getElementById("countToday").textContent = todayItems.filter(function (c) { return !c.doneThisVisit; }).length;
-          document.getElementById("countAll").textContent = chores.length;
+          document.getElementById("countRepeating").textContent = repeatingItems.length;
+          document.getElementById("countOnce").textContent = onceItems.length;
           document.getElementById("countHistory").textContent = log.length;
 
           logEl.innerHTML = "";
@@ -511,6 +549,15 @@
 
         function touchLocal() { localUpdatedAt = new Date(); }
         function markDone(c) {
+          if (c.type === "once") {
+            // One-time chores are finished for good: log it and leave the list.
+            chores = chores.filter(function (x) { return x.id !== c.id; });
+            log.push({ id: c.id, name: c.name, by: who });
+            touchLocal();
+            render();
+            toast(c.name + " — done by " + who + ". That's it finished.");
+            return;
+          }
           c.prevLastDone = c.lastDone;
           c.lastDone = new Date(today.getTime());
           c.doneThisVisit = true;
@@ -519,6 +566,12 @@
           touchLocal();
           render();
           toast(c.name + " — done by " + who + ". Timer restarted.");
+        }
+        function deleteChore(c) {
+          chores = chores.filter(function (x) { return x.id !== c.id; });
+          touchLocal();
+          render();
+          toast("Deleted: " + c.name);
         }
         function undoDone(c) {
           if (c.prevLastDone) c.lastDone = c.prevLastDone;
@@ -575,7 +628,9 @@
             chores: chores.map(function (c) {
               return {
                 id: c.id, name: c.name, room: c.room, cadence: c.cadence,
-                lastDone: c.lastDone.toISOString(),
+                type: c.type === "once" ? "once" : "repeating",
+                dueDate: c.type === "once" && c.dueDate ? c.dueDate.toISOString() : null,
+                lastDone: (c.lastDone || c.dueDate || new Date()).toISOString(),
                 doneThisVisit: !!c.doneThisVisit, doneBy: c.doneBy || null
               };
             }),
@@ -615,13 +670,26 @@
         function applyState(payload) {
           if (!payload || !Array.isArray(payload.chores) || !payload.chores.length) throw new Error("invalid");
           var newChores = payload.chores.map(function (c, idx) {
-            if (!c || typeof c.name !== "string" || !c.name || typeof c.cadence !== "number" || !c.lastDone) throw new Error("invalid");
+            if (!c || typeof c.name !== "string" || !c.name) throw new Error("invalid");
+            var cid = typeof c.id === "number" ? c.id : idx + 1;
+            var croom = typeof c.room === "string" ? c.room : "Whole home";
+            if (c.type === "once") {
+              var dd = new Date(c.dueDate || c.lastDone);
+              if (isNaN(dd.getTime())) throw new Error("invalid");
+              dd.setHours(0, 0, 0, 0);
+              return {
+                id: cid, name: c.name, room: croom, type: "once",
+                cadence: 0, lastDone: dd, dueDate: dd,
+                doneThisVisit: false, doneBy: null, prevLastDone: null
+              };
+            }
+            if (typeof c.cadence !== "number" || !c.lastDone) throw new Error("invalid");
             var d = new Date(c.lastDone);
             if (isNaN(d.getTime())) throw new Error("invalid");
             return {
-              id: typeof c.id === "number" ? c.id : idx + 1,
-              name: c.name, room: typeof c.room === "string" ? c.room : "Whole home",
-              cadence: c.cadence, lastDone: d,
+              id: cid,
+              name: c.name, room: croom, type: "repeating",
+              cadence: c.cadence, lastDone: d, dueDate: null,
               doneThisVisit: !!c.doneThisVisit, doneBy: c.doneBy ? displayName(c.doneBy) : null,
               prevLastDone: null
             };
@@ -666,22 +734,64 @@
         whoOren.addEventListener("click", function () { setWho("Oren"); });
 
         /* Add chore */
+        var fTypeEl = document.getElementById("fType");
+        var fDaysEl = document.getElementById("fDays");
+        var fDueEl = document.getElementById("fDue");
+        var fDaysWrap = document.getElementById("fDaysWrap");
+        var fDueWrap = document.getElementById("fDueWrap");
+        function isoLocal(d) {
+          function p(n) { return (n < 10 ? "0" : "") + n; }
+          return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+        }
+        function syncFormType() {
+          var once = fTypeEl && fTypeEl.value === "once";
+          if (fDaysWrap) fDaysWrap.hidden = !!once;
+          if (fDueWrap) fDueWrap.hidden = !once;
+          if (fDaysEl) fDaysEl.required = !once;
+          if (once && fDueEl && !fDueEl.value) fDueEl.value = isoLocal(new Date());
+        }
+        if (fTypeEl) fTypeEl.addEventListener("change", syncFormType);
+        if (fDueEl) fDueEl.value = isoLocal(new Date());
+        syncFormType();
         document.getElementById("addForm").addEventListener("submit", function (ev) {
           ev.preventDefault();
           var name = document.getElementById("fName").value.trim();
           var room = document.getElementById("fRoom").value;
+          if (!name) return;
+          if (fTypeEl && fTypeEl.value === "once") {
+            var due = fDueEl && fDueEl.value ? new Date(fDueEl.value + "T00:00:00") : new Date(today.getTime());
+            if (isNaN(due.getTime())) due = new Date(today.getTime());
+            due.setHours(0, 0, 0, 0);
+            chores.push({
+              id: nextId++, name: name, room: room, type: "once", cadence: 0,
+              lastDone: due, dueDate: due,
+              doneThisVisit: false, doneBy: null
+            });
+            touchLocal();
+            ev.target.reset();
+            document.getElementById("fDays").value = 7;
+            if (fDueEl) fDueEl.value = isoLocal(new Date());
+            syncFormType();
+            closeSettings();
+            setTab("once");
+            render();
+            toast("Added one-time chore: " + name + " — due " + shortFmt.format(due) + ".");
+            return;
+          }
           var days = parseInt(document.getElementById("fDays").value, 10);
-          if (!name || !days || days < 1) return;
+          if (!days || days < 1) return;
           chores.push({
-            id: nextId++, name: name, room: room, cadence: days,
+            id: nextId++, name: name, room: room, type: "repeating", cadence: days, dueDate: null,
             lastDone: new Date(today.getTime() - days * DAY),
             doneThisVisit: false, doneBy: null
           });
           touchLocal();
           ev.target.reset();
           document.getElementById("fDays").value = 7;
+          if (fDueEl) fDueEl.value = isoLocal(new Date());
+          syncFormType();
           closeSettings();
-          setTab("all");
+          setTab("repeating");
           render();
           toast("Added: " + name + " — it starts out as due now.");
         });
@@ -696,11 +806,11 @@
             .sort(function (a, b) { return daysUntilDue(a) - daysUntilDue(b); });
           lines.push("");
           lines.push("Needs doing (" + due.length + "):");
-          if (due.length) due.forEach(function (c) { lines.push("• " + c.name + " — " + statusOf(c).label.toLowerCase()); });
+          if (due.length) due.forEach(function (c) { lines.push("• " + c.name + (c.type === "once" ? " (one-time)" : "") + " — " + statusOf(c).label.toLowerCase()); });
           else lines.push("• Nothing — all on schedule");
           lines.push("");
           lines.push("Coming up this week (" + soon.length + "):");
-          if (soon.length) soon.forEach(function (c) { lines.push("• " + c.name + " — " + statusOf(c).label.toLowerCase()); });
+          if (soon.length) soon.forEach(function (c) { lines.push("• " + c.name + (c.type === "once" ? " (one-time)" : "") + " — " + statusOf(c).label.toLowerCase()); });
           else lines.push("• Nothing");
           lines.push("");
           lines.push("Done today (" + log.length + "):");

@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script id="hatch-space-target">
+      (() => {
+        const params = new URLSearchParams(location.hash.slice(1));
+        const root = document.documentElement;
+        if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+        const widget = params.get("hatch_view") === "widget";
+        root.dataset.hatchView = widget ? "widget" : "app";
+        if (widget) {
+          root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+          root.dataset.hatchInstance = params.get("hatch_instance") || "";
+          const sizes = ["small", "medium", "large", "watch", "watch_round"];
+          root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+          const style = document.createElement("style");
+          style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+          document.head.prepend(style);
+        }
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#2e6b4c" />
+    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2YzZjZmMiIsImRlc2NyaXB0aW9uIjoiV2hhdCdzIGR1ZSBhdCBob21lIOKAlCBzaGFyZWQgY2hvcmVzIGZvciBPbWVyIGFuZCBoaXMgd2lmZSwgb24gdGhlaXIgbm9ybWFsIHJoeXRobS4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSBtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImlkIjoiLi4vIiwibmFtZSI6IkNob3JlIFRyYWNrZXIiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJDaG9yZXMiLCJzdGFydF91cmwiOiIuLi8iLCJ0aGVtZV9jb2xvciI6IiMyZTZiNGMifQ==" />
+    <link rel="icon" href="data:image/png;base64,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" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <title>Chore Tracker</title>
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#f3f6f2; --surface:#ffffff; --surface2:#e9efe8;
+        --ink:#1d2a21; --soft:#4c5d51; --line:#d7dfd5;
+        --green:#2e6b4c; --on-green:#ffffff; --green-soft:#dcebe1;
+        --red:#b0441c; --red-soft:#f7e2d7;
+        --amber:#8f6408; --amber-soft:#f5ead0;
+        --shadow:0 1px 2px rgba(29,42,33,.06),0 10px 28px rgba(29,42,33,.07);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10160f; --surface:#1a231b; --surface2:#232d24;
+          --ink:#eaf1ea; --soft:#a8bba9; --line:#334036;
+          --green:#7cc49b; --on-green:#0e2417; --green-soft:#274434;
+          --red:#f0936d; --red-soft:#472a1e;
+          --amber:#eec26a; --amber-soft:#453a1c;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        background:var(--bg); color:var(--ink);
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        font-size:16px; line-height:1.5;
+        -webkit-font-smoothing:antialiased;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+      button{font:inherit;cursor:pointer}
+      :focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+
+      .app{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+      html[data-hatch-view="widget"] .app{display:none}
+      .widget{display:none}
+      html[data-hatch-view="widget"] .widget{display:flex}
+
+      /* ---------- Header ---------- */
+      .date-line{font-size:.86rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+      h1{
+        font-family:Georgia,"Times New Roman",serif;font-weight:600;
+        font-size:clamp(2rem,6vw,3rem);line-height:1.08;margin:.25rem 0 .5rem;letter-spacing:-.01em;
+      }
+      .lede{color:var(--soft);max-width:56ch;margin:0 0 22px;font-size:1.02rem}
+
+      .summary{
+        display:grid;grid-template-columns:repeat(3,1fr);
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px;
+      }
+      .summary div{padding:16px 18px}
+      .summary div + div{border-left:1px solid var(--line)}
+      .summary .num{font-family:Georgia,serif;font-size:2rem;line-height:1;font-weight:600}
+      .summary .num.alert{color:var(--red)}
+      .summary .lbl{font-size:.82rem;color:var(--soft);margin-top:5px}
+      @media (max-width:520px){ .summary .num{font-size:1.6rem} .summary div{padding:13px 12px} }
+
+      /* ---------- Who / filters ---------- */
+      .bar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;margin-bottom:16px}
+      .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .who .who-lbl{font-size:.9rem;color:var(--soft);font-weight:600}
+      .seg{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px;gap:4px}
+      .seg button{
+        border:0;background:transparent;color:var(--ink);border-radius:999px;
+        padding:8px 18px;font-weight:600;min-height:2.5rem;
+      }
+      .seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+      .filters{display:flex;gap:8px;flex-wrap:wrap}
+      .filters button{
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:8px 16px;font-weight:600;min-height:2.5rem;
+      }
+      .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+      /* ---------- Chore list ---------- */
+      .list{display:flex;flex-direction:column;gap:12px}
+      .chore{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow);padding:16px 18px;
+        display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start;
+      }
+      .chore h2{font-size:1.08rem;margin:0;font-weight:700;line-height:1.3}
+      .meta{color:var(--soft);font-size:.9rem;margin-top:3px}
+      .meta b{color:var(--ink);font-weight:600}
+      .pill{
+        justify-self:end;font-size:.76rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+        padding:5px 11px;border-radius:999px;white-space:nowrap;
+      }
+      .pill.overdue{background:var(--red-soft);color:var(--red)}
+      .pill.today{background:var(--red-soft);color:var(--red)}
+      .pill.soon{background:var(--amber-soft);color:var(--amber)}
+      .pill.ok{background:var(--green-soft);color:var(--green)}
+      .pill.done{background:var(--green);color:var(--on-green)}
+      .actions{grid-column:1 / -1;display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+      .btn-done{
+        background:var(--green);color:var(--on-green);border:0;border-radius:10px;
+        padding:10px 20px;font-weight:700;min-height:2.75rem;
+      }
+      .btn-undo{
+        background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:10px;
+        padding:10px 16px;font-weight:600;min-height:2.75rem;
+      }
+      .done-note{grid-column:1 / -1;font-size:.9rem;color:var(--green);font-weight:600}
+      .empty{
+        background:var(--surface);border:1px dashed var(--line);border-radius:14px;
+        padding:26px 18px;text-align:center;color:var(--soft);
+      }
+
+      /* ---------- Sections ---------- */
+      section.block{margin-top:38px}
+      section.block > h2{
+        font-family:Georgia,serif;font-size:1.45rem;font-weight:600;margin:0 0 6px;
+      }
+      section.block > p{color:var(--soft);margin:0 0 14px;max-width:60ch}
+      .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+      .log li{
+        background:var(--surface);border:1px solid var(--line);border-radius:10px;
+        padding:11px 14px;font-size:.95rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      }
+      .log .when{color:var(--soft);font-size:.88rem}
+      .log-empty{color:var(--soft);font-size:.95rem}
+
+      form.add{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+        padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+      }
+      form.add label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600;color:var(--soft)}
+      form.add input,form.add select{
+        font:inherit;color:var(--ink);background:var(--bg);
+        border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;
+      }
+      form.add .wide{grid-column:1 / -1}
+      form.add button{
+        grid-column:1 / -1;background:var(--green);color:var(--on-green);border:0;
+        border-radius:10px;padding:11px;font-weight:700;
+      }
+      @media (max-width:520px){ form.add{grid-template-columns:1fr} }
+
+      .gh-box{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+        padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+      }
+      .gh-box label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600;color:var(--soft)}
+      .gh-box input{
+        font:inherit;color:var(--ink);background:var(--bg);
+        border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;
+      }
+      .gh-box .wide{grid-column:1 / -1}
+      .gh-actions{grid-column:1 / -1;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:2px}
+      .btn-upload{
+        background:var(--green);color:var(--on-green);border:0;border-radius:10px;
+        padding:11px 20px;font-weight:700;min-height:2.75rem;
+      }
+      .gh-status{grid-column:1 / -1;color:var(--soft);font-size:.9rem;margin:0}
+      .gh-status.ok{color:var(--green);font-weight:600}
+      .gh-status.err{color:var(--red);font-weight:600}
+      @media (max-width:520px){ .gh-box{grid-template-columns:1fr} }
+
+      .share-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+      .btn-copy{
+        background:var(--ink);color:var(--bg);border:0;border-radius:10px;
+        padding:11px 20px;font-weight:700;min-height:2.75rem;
+      }
+      .btn-secondary{
+        background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+        padding:11px 20px;font-weight:700;min-height:2.75rem;
+      }
+      .btn-install{
+        background:var(--green);color:var(--on-green);border:0;border-radius:10px;
+        padding:11px 20px;font-weight:700;min-height:2.75rem;
+      }
+      .share-note{color:var(--soft);font-size:.9rem;max-width:58ch;margin:0}
+      .sync-box{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+      .sync-box label{display:block;font-size:.9rem;font-weight:700;margin-bottom:8px}
+      .sync-box textarea{
+        font:inherit;color:var(--ink);background:var(--bg);
+        border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;
+        resize:vertical;min-height:84px;
+      }
+      .sync-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+      .toast{
+        position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+        background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;
+        font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+        max-width:92vw;text-align:center;z-index:20;
+      }
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      @media (prefers-reduced-motion: reduce){ .toast{transition:none} }
+
+      /* ---------- Widget ---------- */
+      .widget{
+        flex-direction:column;justify-content:center;gap:4px;
+        width:100%;height:100%;min-height:100vh;padding:16px;color:var(--ink);
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      }
+      html[data-hatch-view="widget"] body{background:transparent}
+      .widget .w-num{font-family:Georgia,serif;font-size:3rem;line-height:1;font-weight:600}
+      .widget .w-lbl{font-size:.85rem;color:var(--soft);font-weight:600}
+      .widget .w-next{font-size:.95rem;margin-top:8px}
+      .widget .w-next b{font-weight:700}
+      html[data-hatch-size="small"] .widget .w-next,
+      html[data-hatch-size="watch"] .widget .w-next,
+      html[data-hatch-size="watch_round"] .widget .w-next{display:none}
+      html[data-hatch-size="watch_round"] .widget{align-items:center;text-align:center}
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ WIDGET ============ -->
+    <section class="widget" aria-label="Chores due">
+      <div class="w-num" id="wNum">–</div>
+      <div class="w-lbl" id="wLbl">chores need doing</div>
+      <div class="w-next" id="wNext"></div>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <main class="app">
+      <div class="date-line" id="dateLine">Friday, December 4, 2026</div>
+      <h1>What&rsquo;s due at home</h1>
+      <p class="lede">Every regular job for the two of you, on its normal rhythm &mdash; sheets weekly, the Roborock looked after every two weeks, the deep jobs monthly. Mark a job done and its clock restarts. The starting dates below are a first pass: tap <strong>Mark done</strong> on anything that&rsquo;s actually been done more recently and it corrects itself.</p>
+
+      <div class="summary" role="group" aria-label="Summary">
+        <div><div class="num alert" id="sumDue">–</div><div class="lbl">Need doing now</div></div>
+        <div><div class="num" id="sumWeek">–</div><div class="lbl">Due in the next 7 days</div></div>
+        <div><div class="num" id="sumDone">0</div><div class="lbl">Marked done this visit</div></div>
+      </div>
+
+      <div class="bar">
+        <div class="who">
+          <span class="who-lbl" id="whoLbl">Marking done as:</span>
+          <div class="seg" role="group" aria-labelledby="whoLbl">
+            <button type="button" id="whoOmer" aria-pressed="true">Omer</button>
+            <button type="button" id="whoWife" aria-pressed="false">Wife</button>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter chores">
+          <button type="button" data-filter="due" aria-pressed="true">Needs doing</button>
+          <button type="button" data-filter="all" aria-pressed="false">All chores</button>
+          <button type="button" data-filter="upcoming" aria-pressed="false">Upcoming</button>
+        </div>
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <section class="block" aria-labelledby="logH">
+        <h2 id="logH">Done log</h2>
+        <p>What&rsquo;s been ticked off during this visit, and who did it.</p>
+        <p class="log-empty" id="logEmpty">Nothing marked done yet &mdash; the first job you finish will show up here.</p>
+        <ul class="log" id="log"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="installH">
+        <h2 id="installH">Install it like an app</h2>
+        <p>Add Chore Tracker to your home screen so it opens full-screen, just like a downloaded app &mdash; no app store needed. When a newer version is published, your installed copy updates automatically the next time you open it while online.</p>
+        <div class="share-row">
+          <button type="button" class="btn-install" id="btnInstall" hidden>Install Chore Tracker</button>
+          <p class="share-note" id="installNote">On your phone, open your browser menu and choose <strong>Add to Home Screen</strong> or <strong>Install app</strong>. On desktop Chrome or Edge, use the install icon in the address bar. Once installed, it launches from your home screen and refreshes to the latest version on its own when you reopen it online.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="githubH">
+        <h2 id="githubH">Sync with GitHub</h2>
+        <p>Save the list and its history to <strong>chores.json</strong> in your private repo, so both phones stay in step. Tap <strong>Upload to GitHub</strong> after you tick things off &mdash; the other phone loads the latest file when it opens, and checks again every minute while this page is open.</p>
+        <div class="gh-box">
+          <label>Repository
+            <input type="text" id="ghRepo" value="TenLecks/chore-tracker" autocomplete="off" spellcheck="false" placeholder="owner/repo" />
+          </label>
+          <label>GitHub token
+            <input type="password" id="ghToken" autocomplete="off" spellcheck="false" placeholder="Fine-grained token for this repo" />
+          </label>
+          <p class="share-note wide">Use a fine-grained personal access token with <strong>Contents: Read and write</strong> for this repo only. The token is stored only in this device&rsquo;s browser storage &mdash; never in this page&rsquo;s source or in the repo. Paste it once on each phone.</p>
+          <div class="gh-actions">
+            <button type="button" class="btn-upload" id="btnUploadGh">Upload to GitHub</button>
+            <button type="button" class="btn-secondary" id="btnSaveGh">Save settings on this device</button>
+            <button type="button" class="btn-secondary" id="btnFetchGh">Load from GitHub now</button>
+          </div>
+          <p class="gh-status" id="ghStatus" role="status"></p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shareH">
+        <h2 id="shareH">Keep each other posted</h2>
+        <p>Link sharing still works as a backup. When you&rsquo;ve ticked things off, send your wife a fresh link and her copy will match yours when she opens or loads it.</p>
+        <div class="share-row">
+          <button type="button" class="btn-copy" id="btnCopy">Copy status summary</button>
+          <button type="button" class="btn-copy" id="btnExportLink">Copy link with latest list</button>
+          <p class="share-note"><strong>Copy link with latest list</strong> packs the whole current list &mdash; every chore, when it was last done, who did what, and the done log &mdash; into a link you can paste into WhatsApp. Opening that link loads exactly that list. <strong>Copy status summary</strong> is the plain-text version for a quick update.</p>
+        </div>
+        <div class="sync-box">
+          <label for="importText">Got a link from each other? Load it here</label>
+          <textarea id="importText" rows="3" placeholder="Paste the full link here, then tap Load from link"></textarea>
+          <div class="sync-actions">
+            <button type="button" class="btn-secondary" id="btnImport">Load from link</button>
+            <p class="share-note">Loading a link replaces the list on this device with the one in the link. If the link isn&rsquo;t valid, nothing changes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="addH">
+        <h2 id="addH">Add a chore</h2>
+        <p>Anything else on a regular rhythm? Give it a name, a room, and how often it needs doing.</p>
+        <form class="add" id="addForm">
+          <label class="wide">Chore name
+            <input type="text" id="fName" required maxlength="70" placeholder="e.g. Clean the oven" />
+          </label>
+          <label>Room / area
+            <select id="fRoom">
+              <option>Kitchen</option><option>Bathroom</option><option>Bedroom</option>
+              <option>Living areas</option><option>Whole home</option><option>Utility</option>
+            </select>
+          </label>
+          <label>Every &hellip; days
+            <input type="number" id="fDays" required min="1" max="365" value="7" />
+          </label>
+          <button type="submit">Add chore</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var DAY = 86400000;
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+
+        // Starter schedule: cadence in days + how many days ago it was last done.
+        // A first pass to correct with "Mark done", not a record of the house.
+        var chores = [
+          { name: "Clean the bathtub & shower", room: "Bathroom",    cadence: 7,  ago: 8 },
+          { name: "Clean Roborock brush, filter & sensors", room: "Living areas", cadence: 14, ago: 16 },
+          { name: "Descale the kettle",         room: "Kitchen",     cadence: 30, ago: 35 },
+          { name: "Clean toilets & bathroom sinks", room: "Bathroom", cadence: 7, ago: 7 },
+          { name: "Change the bed sheets",      room: "Bedroom",     cadence: 7,  ago: 6 },
+          { name: "Vacuum & mop the floors",    room: "Whole home",  cadence: 7,  ago: 5 },
+          { name: "Wipe kitchen counters & stove", room: "Kitchen",  cadence: 4,  ago: 3 },
+          { name: "Dust shelves & surfaces",    room: "Living areas", cadence: 14, ago: 9 },
+          { name: "Wash Roborock mop pads",     room: "Utility",     cadence: 7,  ago: 3 },
+          { name: "Wash towels & bath mats",    room: "Bathroom",    cadence: 7,  ago: 2 },
+          { name: "Water the houseplants",      room: "Living areas", cadence: 7, ago: 4 },
+          { name: "Empty bins & take out recycling", room: "Kitchen", cadence: 3, ago: 1 },
+          { name: "Clean the fridge & toss expired food", room: "Kitchen", cadence: 30, ago: 22 },
+          { name: "Wash windows & mirrors",     room: "Whole home",  cadence: 30, ago: 18 }
+        ];
+        chores.forEach(function (c, i) {
+          c.id = i + 1;
+          c.lastDone = new Date(today.getTime() - c.ago * DAY);
+          c.doneThisVisit = false;
+          c.doneBy = null;
+        });
+
+        var who = "Omer";
+        var filter = "due";
+        var log = []; // {name, by, when:Date}
+        var nextId = chores.length + 1;
+        var localUpdatedAt = new Date(0);
+        var remoteSha = null;
+        var ghPollTimer = null;
+
+        var listEl = document.getElementById("list");
+        var logEl = document.getElementById("log");
+        var logEmpty = document.getElementById("logEmpty");
+        var toastEl = document.getElementById("toast");
+        var toastTimer = null;
+
+        var dateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        var shortFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
+        document.getElementById("dateLine").textContent = dateFmt.format(new Date());
+
+        function daysUntilDue(c) {
+          var next = c.lastDone.getTime() + c.cadence * DAY;
+          return Math.round((next - today.getTime()) / DAY);
+        }
+        function statusOf(c) {
+          if (c.doneThisVisit) return { key: "done", label: "Done today" };
+          var d = daysUntilDue(c);
+          if (d < 0) return { key: "overdue", label: "Overdue by " + (-d) + (d === -1 ? " day" : " days") };
+          if (d === 0) return { key: "today", label: "Due today" };
+          if (d <= 2) return { key: "soon", label: "Due in " + d + (d === 1 ? " day" : " days") };
+          return { key: "ok", label: "Due in " + d + " days" };
+        }
+        function agoText(c) {
+          var days = Math.round((today.getTime() - c.lastDone.getTime()) / DAY);
+          if (days <= 0) return "today";
+          if (days === 1) return "yesterday";
+          return days + " days ago";
+        }
+        function cadenceText(days) {
+          if (days === 7) return "Weekly";
+          if (days === 14) return "Every 2 weeks";
+          if (days === 30) return "Monthly";
+          if (days === 1) return "Daily";
+          return "Every " + days + " days";
+        }
+
+        function toast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
+        }
+
+        function render() {
+          // Summary
+          var dueCount = 0, weekCount = 0;
+          chores.forEach(function (c) {
+            var d = daysUntilDue(c);
+            if (!c.doneThisVisit && d <= 0) dueCount++;
+            if (!c.doneThisVisit && d > 0 && d <= 7) weekCount++;
+          });
+          document.getElementById("sumDue").textContent = dueCount;
+          document.getElementById("sumWeek").textContent = weekCount;
+          document.getElementById("sumDone").textContent = log.length;
+
+          // Widget
+          document.getElementById("wNum").textContent = dueCount;
+          document.getElementById("wLbl").textContent = dueCount === 1 ? "chore needs doing" : "chores need doing";
+          var sorted = chores.slice().sort(function (a, b) { return daysUntilDue(a) - daysUntilDue(b); });
+          var nextDue = null;
+          for (var i = 0; i < sorted.length; i++) { if (!sorted[i].doneThisVisit) { nextDue = sorted[i]; break; } }
+          document.getElementById("wNext").innerHTML = nextDue
+            ? "Next up: <b>" + escapeHtml(nextDue.name) + "</b> &mdash; " + statusOf(nextDue).label.toLowerCase()
+            : "Everything is done. Nice work.";
+
+          // List
+          var visible = chores.filter(function (c) {
+            var d = daysUntilDue(c);
+            if (filter === "due") return c.doneThisVisit || d <= 0;
+            if (filter === "upcoming") return !c.doneThisVisit && d > 0;
+            return true;
+          }).sort(function (a, b) {
+            if (a.doneThisVisit !== b.doneThisVisit) return a.doneThisVisit ? 1 : -1;
+            return daysUntilDue(a) - daysUntilDue(b);
+          });
+
+          listEl.innerHTML = "";
+          if (!visible.length) {
+            var empty = document.createElement("div");
+            empty.className = "empty";
+            empty.textContent = filter === "due"
+              ? "Nothing needs doing right now — everything is on schedule."
+              : "Nothing to show in this view.";
+            listEl.appendChild(empty);
+          }
+          visible.forEach(function (c) {
+            var st = statusOf(c);
+            var card = document.createElement("article");
+            card.className = "chore";
+
+            var left = document.createElement("div");
+            var h = document.createElement("h2"); h.textContent = c.name;
+            var meta = document.createElement("div"); meta.className = "meta";
+            meta.innerHTML = "<b>" + escapeHtml(c.room) + "</b> · " + cadenceText(c.cadence) +
+              " · Last done " + agoText(c) + " (" + shortFmt.format(c.lastDone) + ")" +
+              " · Next due " + shortFmt.format(new Date(c.lastDone.getTime() + c.cadence * DAY));
+            left.appendChild(h); left.appendChild(meta);
+
+            var pill = document.createElement("span");
+            pill.className = "pill " + st.key; pill.textContent = st.label;
+
+            card.appendChild(left); card.appendChild(pill);
+
+            if (c.doneThisVisit) {
+              var note = document.createElement("div");
+              note.className = "done-note";
+              note.textContent = "Done by " + c.doneBy + " · next due " +
+                shortFmt.format(new Date(c.lastDone.getTime() + c.cadence * DAY));
+              var actions = document.createElement("div"); actions.className = "actions";
+              var undo = document.createElement("button");
+              undo.type = "button"; undo.className = "btn-undo"; undo.textContent = "Undo";
+              undo.addEventListener("click", function () { undoDone(c); });
+              actions.appendChild(undo);
+              card.appendChild(note); card.appendChild(actions);
+            } else {
+              var actions2 = document.createElement("div"); actions2.className = "actions";
+              var btn = document.createElement("button");
+              btn.type = "button"; btn.className = "btn-done"; btn.textContent = "Mark done";
+              btn.setAttribute("aria-label", "Mark done: " + c.name);
+              btn.addEventListener("click", function () { markDone(c); });
+              actions2.appendChild(btn);
+              card.appendChild(actions2);
+            }
+            listEl.appendChild(card);
+          });
+
+          // Log
+          logEl.innerHTML = "";
+          logEmpty.style.display = log.length ? "none" : "";
+          log.slice().reverse().forEach(function (entry) {
+            var li = document.createElement("li");
+            var left = document.createElement("span");
+            left.innerHTML = "<b>" + escapeHtml(entry.name) + "</b> — done by " + escapeHtml(entry.by);
+            var when = document.createElement("span"); when.className = "when"; when.textContent = "Today";
+            li.appendChild(left); li.appendChild(when);
+            logEl.appendChild(li);
+          });
+        }
+
+        function touchLocal() { localUpdatedAt = new Date(); }
+        function markDone(c) {
+          c.prevLastDone = c.lastDone;
+          c.lastDone = new Date(today.getTime());
+          c.doneThisVisit = true;
+          c.doneBy = who;
+          log.push({ id: c.id, name: c.name, by: who });
+          touchLocal();
+          render();
+          toast(c.name + " — done by " + who + ". Timer restarted.");
+        }
+        function undoDone(c) {
+          if (c.prevLastDone) c.lastDone = c.prevLastDone;
+          c.doneThisVisit = false; c.doneBy = null;
+          log = log.filter(function (e) { return e.id !== c.id; });
+          touchLocal();
+          render();
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, function (ch) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+          });
+        }
+
+        /* ---------- Sync via link (#s=) ---------- */
+        function serializeState() {
+          return {
+            v: 1,
+            updatedAt: localUpdatedAt && localUpdatedAt.getTime() > 0 ? localUpdatedAt.toISOString() : new Date().toISOString(),
+            nextId: nextId,
+            chores: chores.map(function (c) {
+              return {
+                id: c.id, name: c.name, room: c.room, cadence: c.cadence,
+                lastDone: c.lastDone.toISOString(),
+                doneThisVisit: !!c.doneThisVisit, doneBy: c.doneBy || null
+              };
+            }),
+            log: log.map(function (e) { return { id: e.id, name: e.name, by: e.by }; })
+          };
+        }
+        function encodeState() {
+          var json = JSON.stringify(serializeState());
+          var b64 = btoa(unescape(encodeURIComponent(json)));
+          return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+        function decodeStateString(s) {
+          var b64 = String(s).trim().replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          var json = decodeURIComponent(escape(atob(b64)));
+          return JSON.parse(json);
+        }
+        function extractEncodedState(input) {
+          var text = String(input || "").trim();
+          if (!text) return "";
+          var hashIdx = text.indexOf("#s=");
+          if (hashIdx !== -1) {
+            var rest = text.slice(hashIdx + 3);
+            var amp = rest.indexOf("&");
+            if (amp !== -1) rest = rest.slice(0, amp);
+            return rest.trim();
+          }
+          if (text.indexOf("s=") !== -1 && text.indexOf("://") === -1 && text.charAt(0) !== "{" ) {
+            // bare s=... form
+            var eq = text.indexOf("s=");
+            var r2 = text.slice(eq + 2);
+            var a2 = r2.indexOf("&");
+            if (a2 !== -1) r2 = r2.slice(0, a2);
+            return r2.trim();
+          }
+          return text;
+        }
+        function applyState(payload) {
+          if (!payload || !Array.isArray(payload.chores) || !payload.chores.length) throw new Error("invalid");
+          var newChores = payload.chores.map(function (c, idx) {
+            if (!c || typeof c.name !== "string" || !c.name || typeof c.cadence !== "number" || !c.lastDone) throw new Error("invalid");
+            var d = new Date(c.lastDone);
+            if (isNaN(d.getTime())) throw new Error("invalid");
+            return {
+              id: typeof c.id === "number" ? c.id : idx + 1,
+              name: c.name, room: typeof c.room === "string" ? c.room : "Whole home",
+              cadence: c.cadence, lastDone: d,
+              doneThisVisit: !!c.doneThisVisit, doneBy: c.doneBy || null,
+              prevLastDone: null
+            };
+          });
+          var newLog = [];
+          if (Array.isArray(payload.log)) {
+            newLog = payload.log.filter(function (e) { return e && typeof e.name === "string" && typeof e.by === "string"; })
+              .map(function (e) { return { id: e.id, name: e.name, by: e.by }; });
+          }
+          var maxId = newChores.reduce(function (m, c) { return Math.max(m, c.id || 0); }, 0);
+          chores = newChores;
+          log = newLog;
+          nextId = (typeof payload.nextId === "number" && payload.nextId > maxId) ? payload.nextId : maxId + 1;
+          if (payload.updatedAt) {
+            var ud = new Date(payload.updatedAt);
+            if (!isNaN(ud.getTime())) localUpdatedAt = ud;
+          }
+        }
+        function loadFromHash() {
+          try {
+            var params = new URLSearchParams(location.hash.slice(1));
+            var sParam = params.get("s");
+            if (!sParam) return false;
+            var payload = decodeStateString(sParam);
+            applyState(payload);
+            try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        // Who toggle
+        var whoOmer = document.getElementById("whoOmer");
+        var whoWife = document.getElementById("whoWife");
+        function setWho(w) {
+          who = w;
+          whoOmer.setAttribute("aria-pressed", w === "Omer" ? "true" : "false");
+          whoWife.setAttribute("aria-pressed", w === "Wife" ? "true" : "false");
+        }
+        whoOmer.addEventListener("click", function () { setWho("Omer"); });
+        whoWife.addEventListener("click", function () { setWho("Wife"); });
+
+        // Filters
+        var filterBtns = document.querySelectorAll("[data-filter]");
+        filterBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            filter = b.getAttribute("data-filter");
+            filterBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            render();
+          });
+        });
+
+        // Add chore
+        document.getElementById("addForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var name = document.getElementById("fName").value.trim();
+          var room = document.getElementById("fRoom").value;
+          var days = parseInt(document.getElementById("fDays").value, 10);
+          if (!name || !days || days < 1) return;
+          chores.push({
+            id: nextId++, name: name, room: room, cadence: days,
+            lastDone: new Date(today.getTime() - days * DAY),
+            doneThisVisit: false, doneBy: null
+          });
+          touchLocal();
+          ev.target.reset();
+          document.getElementById("fDays").value = 7;
+          filter = "all";
+          filterBtns.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-filter") === "all" ? "true" : "false"); });
+          render();
+          toast("Added: " + name + " — it starts out as due now.");
+        });
+
+        // Copy summary
+        document.getElementById("btnCopy").addEventListener("click", function () {
+          var lines = [];
+          lines.push("Home chores — " + dateFmt.format(new Date()));
+          var due = chores.filter(function (c) { return !c.doneThisVisit && daysUntilDue(c) <= 0; })
+            .sort(function (a, b) { return daysUntilDue(a) - daysUntilDue(b); });
+          var soon = chores.filter(function (c) { var d = daysUntilDue(c); return !c.doneThisVisit && d > 0 && d <= 7; })
+            .sort(function (a, b) { return daysUntilDue(a) - daysUntilDue(b); });
+          lines.push("");
+          lines.push("Needs doing (" + due.length + "):");
+          if (due.length) due.forEach(function (c) { lines.push("• " + c.name + " — " + statusOf(c).label.toLowerCase()); });
+          else lines.push("• Nothing — all on schedule");
+          lines.push("");
+          lines.push("Coming up this week (" + soon.length + "):");
+          if (soon.length) soon.forEach(function (c) { lines.push("• " + c.name + " — " + statusOf(c).label.toLowerCase()); });
+          else lines.push("• Nothing");
+          lines.push("");
+          lines.push("Done today (" + log.length + "):");
+          if (log.length) log.forEach(function (e) { lines.push("• " + e.name + " — by " + e.by); });
+          else lines.push("• Nothing yet");
+          var text = lines.join("\n");
+
+          function done() { toast("Summary copied — paste it to your wife on WhatsApp."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+          } else { fallbackCopy(text); done(); }
+        });
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        function copyText(text, successMsg) {
+          function done() { toast(successMsg); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+          } else { fallbackCopy(text); done(); }
+        }
+
+        // Export link — packs full state into #s=
+        var btnExport = document.getElementById("btnExportLink");
+        if (btnExport) {
+          btnExport.addEventListener("click", function () {
+            var base = location.href.split("#")[0];
+            var url = base + "#s=" + encodeState();
+            copyText(url, "Link copied — paste it to your wife on WhatsApp. Opening it loads this exact list.");
+          });
+        }
+
+        // Import from pasted link
+        var btnImport = document.getElementById("btnImport");
+        var importText = document.getElementById("importText");
+        if (btnImport && importText) {
+          btnImport.addEventListener("click", function () {
+            var raw = importText.value;
+            if (!raw || !raw.trim()) { toast("That link doesn't look valid — nothing was changed."); return; }
+            try {
+              var encoded = extractEncodedState(raw);
+              if (!encoded) throw new Error("invalid");
+              var payload = decodeStateString(encoded);
+              applyState(payload);
+              touchLocal();
+              render();
+              importText.value = "";
+              toast("Loaded the latest list from the shared link.");
+            } catch (e) {
+              toast("That link doesn't look valid — nothing was changed.");
+            }
+          });
+        }
+
+        /* ---------- GitHub sync (chores.json) ---------- */
+        var GH_REPO_KEY = "choreTracker.ghRepo";
+        var GH_TOKEN_KEY = "choreTracker.ghToken";
+        var ghRepoEl = document.getElementById("ghRepo");
+        var ghTokenEl = document.getElementById("ghToken");
+        var ghStatusEl = document.getElementById("ghStatus");
+        var btnUploadGh = document.getElementById("btnUploadGh");
+        var btnSaveGh = document.getElementById("btnSaveGh");
+        var btnFetchGh = document.getElementById("btnFetchGh");
+
+        function setGhStatus(msg, kind) {
+          if (!ghStatusEl) return;
+          ghStatusEl.textContent = msg || "";
+          ghStatusEl.className = "gh-status" + (kind ? " " + kind : "");
+        }
+        function storedRepo() {
+          try { return (localStorage.getItem(GH_REPO_KEY) || "").trim(); } catch (e) { return ""; }
+        }
+        function storedToken() {
+          try { return (localStorage.getItem(GH_TOKEN_KEY) || "").trim(); } catch (e) { return ""; }
+        }
+        function currentRepo() {
+          var v = ghRepoEl ? ghRepoEl.value.trim() : "";
+          return v || storedRepo() || "TenLecks/chore-tracker";
+        }
+        function currentToken() {
+          var v = ghTokenEl ? ghTokenEl.value.trim() : "";
+          return v || storedToken();
+        }
+        function saveGhSettings(showToast) {
+          try {
+            var r = ghRepoEl ? ghRepoEl.value.trim() : "";
+            var t = ghTokenEl ? ghTokenEl.value.trim() : "";
+            if (r) localStorage.setItem(GH_REPO_KEY, r); else localStorage.removeItem(GH_REPO_KEY);
+            if (t) localStorage.setItem(GH_TOKEN_KEY, t); else localStorage.removeItem(GH_TOKEN_KEY);
+          } catch (e) {}
+          if (showToast) toast("GitHub settings saved on this device.");
+          updateGhStatusLine();
+          startGhPolling();
+        }
+        function updateGhStatusLine() {
+          var tok = storedToken() || (ghTokenEl ? ghTokenEl.value.trim() : "");
+          var repo = currentRepo();
+          if (tok) setGhStatus("Connected on this device to " + repo + " — uploads save chores.json there. Last local change: " + (localUpdatedAt.getTime() > 0 ? localUpdatedAt.toLocaleString("en-GB") : "not yet") + ".", "");
+          else setGhStatus("No token saved on this device yet — paste a token and tap Save settings, then Upload to GitHub.", "");
+        }
+        function ghContentsUrl(repo) {
+          var parts = String(repo || "").trim().split("/");
+          if (parts.length !== 2 || !parts[0] || !parts[1]) throw new Error("bad-repo");
+          return "https://api.github.com/repos/" + encodeURIComponent(parts[0]) + "/" + encodeURIComponent(parts[1]) + "/contents/chores.json";
+        }
+        function ghHeaders(token) {
+          return {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"
+          };
+        }
+        function decodeGhBase64(b64) {
+          var clean = String(b64 || "").replace(/\s/g, "");
+          return decodeURIComponent(escape(atob(clean)));
+        }
+        function encodeGhBase64(str) {
+          return btoa(unescape(encodeURIComponent(str)));
+        }
+        function fetchRemoteState() {
+          var repo = currentRepo();
+          var token = currentToken();
+          if (!token) return Promise.reject(new Error("no-token"));
+          var url;
+          try { url = ghContentsUrl(repo); } catch (e) { return Promise.reject(e); }
+          return fetch(url, { headers: ghHeaders(token), cache: "no-store" }).then(function (res) {
+            if (res.status === 404) return null;
+            if (!res.ok) throw new Error("github-" + res.status);
+            return res.json().then(function (data) {
+              if (!data || !data.content) throw new Error("invalid-remote");
+              var jsonText = decodeGhBase64(data.content);
+              var payload = JSON.parse(jsonText);
+              return { payload: payload, sha: data.sha || null };
+            });
+          });
+        }
+        function applyRemoteResult(result, mode) {
+          // mode: "load" | "poll" | "manual"
+          if (!result) {
+            if (mode !== "poll") setGhStatus("No chores.json on GitHub yet — showing the built-in list. Tap Upload to GitHub to create it.", "");
+            return false;
+          }
+          remoteSha = result.sha || remoteSha;
+          var payload = result.payload;
+          var remoteDate = payload && payload.updatedAt ? new Date(payload.updatedAt) : null;
+          var remoteTime = remoteDate && !isNaN(remoteDate.getTime()) ? remoteDate.getTime() : 0;
+          var localTime = localUpdatedAt ? localUpdatedAt.getTime() : 0;
+          if (mode === "poll" && remoteTime <= localTime) return false;
+          if (mode === "load" && remoteTime === 0 && !payload.chores) return false;
+          // On load/manual, adopt remote if it exists and parses; on poll only if newer (checked above).
+          try {
+            applyState(payload);
+          } catch (e) {
+            if (mode !== "poll") setGhStatus("The file on GitHub could not be read — nothing was changed.", "err");
+            return false;
+          }
+          render();
+          updateGhStatusLine();
+          if (mode === "poll") {
+            toast("List updated from GitHub — showing the latest version.");
+            setGhStatus("Updated from GitHub — a newer list was loaded.", "ok");
+          } else if (mode === "manual") {
+            toast("Loaded the latest list from GitHub.");
+            setGhStatus("Loaded the latest list from GitHub.", "ok");
+          } else if (mode === "load") {
+            toast("Loaded the latest list from GitHub.");
+            setGhStatus("Loaded the latest list from GitHub.", "ok");
+          }
+          return true;
+        }
+        function loadFromGithub(mode) {
+          var token = currentToken();
+          if (!token) {
+            if (mode !== "poll") { setGhStatus("Add your GitHub token first, then save settings on this device.", "err"); toast("Add your GitHub token first."); }
+            return Promise.resolve(false);
+          }
+          return fetchRemoteState().then(function (result) {
+            return applyRemoteResult(result, mode);
+          }).catch(function (err) {
+            if (mode !== "poll") {
+              setGhStatus("Could not load from GitHub — check the repo and token, then try again.", "err");
+              toast("Could not load from GitHub — check the repo and token.");
+            }
+            return false;
+          });
+        }
+        function doUploadToGithub() {
+          var repo = currentRepo();
+          var token = currentToken();
+          if (!token) { setGhStatus("Add your GitHub token first, then save settings on this device.", "err"); toast("Add your GitHub token first."); return; }
+          if (!repo || repo.indexOf("/") === -1) { setGhStatus("Enter the repository as owner/repo, e.g. TenLecks/chore-tracker.", "err"); toast("Check the repository name."); return; }
+          saveGhSettings(false);
+          if (btnUploadGh) { btnUploadGh.disabled = true; btnUploadGh.textContent = "Uploading…"; }
+          setGhStatus("Uploading to GitHub…", "");
+          // Ensure we have the latest SHA before writing (avoids conflicts).
+          fetchRemoteState().catch(function () { return null; }).then(function (existing) {
+            if (existing && existing.sha) remoteSha = existing.sha;
+            if (!existing) remoteSha = null;
+            touchLocal();
+            var payload = serializeState();
+            var contentStr = JSON.stringify(payload, null, 2);
+            var body = {
+              message: "Update chores — " + new Date().toISOString(),
+              content: encodeGhBase64(contentStr),
+              branch: "main"
+            };
+            if (remoteSha) body.sha = remoteSha;
+            var url;
+            try { url = ghContentsUrl(repo); } catch (e) { throw new Error("bad-repo"); }
+            return fetch(url, {
+              method: "PUT",
+              headers: Object.assign({}, ghHeaders(token), { "Content-Type": "application/json" }),
+              body: JSON.stringify(body)
+            }).then(function (res) {
+              if (!res.ok) {
+                return res.text().then(function (t) { throw new Error("github-" + res.status + " " + t); });
+              }
+              return res.json();
+            });
+          }).then(function (data) {
+            if (data && data.content && data.content.sha) remoteSha = data.content.sha;
+            render();
+            setGhStatus("Saved to GitHub — chores.json in " + repo + " is up to date.", "ok");
+            toast("Saved to GitHub — both phones will pick this up.");
+          }).catch(function (err) {
+            setGhStatus("Upload failed — check the token has Contents read & write for this repo, then try again.", "err");
+            toast("Upload to GitHub failed — check the token and try again.");
+          }).finally(function () {
+            if (btnUploadGh) { btnUploadGh.disabled = false; btnUploadGh.textContent = "Upload to GitHub"; }
+          });
+        }
+        function startGhPolling() {
+          if (ghPollTimer) { clearInterval(ghPollTimer); ghPollTimer = null; }
+          if (!storedToken() && !currentToken()) return;
+          ghPollTimer = setInterval(function () {
+            if (!storedToken() && !currentToken()) return;
+            loadFromGithub("poll");
+          }, 60000);
+        }
+        // Init GitHub fields from local storage
+        (function initGhFields() {
+          try {
+            var r = storedRepo();
+            if (ghRepoEl) ghRepoEl.value = r || "TenLecks/chore-tracker";
+            var t = storedToken();
+            if (ghTokenEl && t) ghTokenEl.value = t;
+          } catch (e) {}
+          updateGhStatusLine();
+        })();
+        if (btnSaveGh) btnSaveGh.addEventListener("click", function () { saveGhSettings(true); });
+        if (btnUploadGh) btnUploadGh.addEventListener("click", function () { doUploadToGithub(); });
+        if (btnFetchGh) btnFetchGh.addEventListener("click", function () { saveGhSettings(false); loadFromGithub("manual"); startGhPolling(); });
+        if (ghRepoEl) ghRepoEl.addEventListener("change", function () { saveGhSettings(false); });
+        if (ghTokenEl) ghTokenEl.addEventListener("change", function () { saveGhSettings(false); });
+
+        // PWA install prompt
+        var deferredPrompt = null;
+        var btnInstall = document.getElementById("btnInstall");
+        var installNote = document.getElementById("installNote");
+        window.addEventListener("beforeinstallprompt", function (ev) {
+          ev.preventDefault();
+          deferredPrompt = ev;
+          if (btnInstall) btnInstall.hidden = false;
+          if (installNote) installNote.innerHTML = "Tap <strong>Install Chore Tracker</strong> to add it to your home screen. Once installed, it updates automatically the next time you open it while online.";
+        });
+        if (btnInstall) {
+          btnInstall.addEventListener("click", function () {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function (choice) {
+              if (choice && choice.outcome === "accepted") {
+                toast("Installing Chore Tracker — look for it on your home screen.");
+              }
+              deferredPrompt = null;
+              btnInstall.hidden = true;
+            });
+          });
+        }
+        window.addEventListener("appinstalled", function () {
+          if (btnInstall) btnInstall.hidden = true;
+          if (installNote) installNote.textContent = "Installed — Chore Tracker now lives on your home screen and updates automatically when you reopen it online.";
+          toast("Chore Tracker installed.");
+        });
+
+        var loadedFromLink = loadFromHash();
+        render();
+        if (loadedFromLink) {
+          toast("Loaded the latest list from the shared link.");
+        }
+        // GitHub: on load, if a token is saved on this device, try the shared file.
+        if (storedToken() || currentToken()) {
+          loadFromGithub("load");
+          startGhPolling();
+        }
+      })();
+    </script>
+  </body>
+</html>

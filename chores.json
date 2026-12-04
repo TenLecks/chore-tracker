@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updatedAt": "2026-12-04T11:46:16.688Z",
+  "updatedAt": "2026-12-04T11:56:30.108Z",
   "nextId": 15,
   "chores": [
     {
@@ -16,17 +16,8 @@
       "id": 2,
       "name": "Clean Roborock brush, filter & sensors",
       "room": "Living areas",
-      "cadence": 14,
-      "lastDone": "2026-11-17T22:00:00.000Z",
-      "doneThisVisit": false,
-      "doneBy": null
-    },
-    {
-      "id": 3,
-      "name": "Descale the kettle",
-      "room": "Kitchen",
       "cadence": 30,
-      "lastDone": "2026-10-29T22:00:00.000Z",
+      "lastDone": "2026-11-17T22:00:00.000Z",
       "doneThisVisit": false,
       "doneBy": null
     },
@@ -52,7 +43,7 @@
       "id": 6,
       "name": "Vacuum & mop the floors",
       "room": "Whole home",
-      "cadence": 7,
+      "cadence": 14,
       "lastDone": "2026-11-28T22:00:00.000Z",
       "doneThisVisit": false,
       "doneBy": null
@@ -103,29 +94,11 @@
       "doneBy": null
     },
     {
-      "id": 12,
-      "name": "Empty bins & take out recycling",
-      "room": "Kitchen",
-      "cadence": 3,
-      "lastDone": "2026-12-02T22:00:00.000Z",
-      "doneThisVisit": false,
-      "doneBy": null
-    },
-    {
       "id": 13,
       "name": "Clean the fridge & toss expired food",
       "room": "Kitchen",
       "cadence": 30,
       "lastDone": "2026-11-11T22:00:00.000Z",
-      "doneThisVisit": false,
-      "doneBy": null
-    },
-    {
-      "id": 14,
-      "name": "Wash windows & mirrors",
-      "room": "Whole home",
-      "cadence": 30,
-      "lastDone": "2026-11-15T22:00:00.000Z",
       "doneThisVisit": false,
       "doneBy": null
     }

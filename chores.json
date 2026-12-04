@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "updatedAt": "2026-12-04T11:44:33.455Z",
+  "nextId": 15,
+  "chores": [
+    {
+      "id": 1,
+      "name": "Clean the bathtub & shower",
+      "room": "Bathroom",
+      "cadence": 7,
+      "lastDone": "2026-11-25T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 2,
+      "name": "Clean Roborock brush, filter & sensors",
+      "room": "Living areas",
+      "cadence": 14,
+      "lastDone": "2026-11-17T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 3,
+      "name": "Descale the kettle",
+      "room": "Kitchen",
+      "cadence": 30,
+      "lastDone": "2026-10-29T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 4,
+      "name": "Clean toilets & bathroom sinks",
+      "room": "Bathroom",
+      "cadence": 7,
+      "lastDone": "2026-11-26T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 5,
+      "name": "Change the bed sheets",
+      "room": "Bedroom",
+      "cadence": 7,
+      "lastDone": "2026-11-27T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 6,
+      "name": "Vacuum & mop the floors",
+      "room": "Whole home",
+      "cadence": 7,
+      "lastDone": "2026-11-28T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 7,
+      "name": "Wipe kitchen counters & stove",
+      "room": "Kitchen",
+      "cadence": 4,
+      "lastDone": "2026-11-30T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 8,
+      "name": "Dust shelves & surfaces",
+      "room": "Living areas",
+      "cadence": 14,
+      "lastDone": "2026-11-24T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 9,
+      "name": "Wash Roborock mop pads",
+      "room": "Utility",
+      "cadence": 7,
+      "lastDone": "2026-11-30T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 10,
+      "name": "Wash towels & bath mats",
+      "room": "Bathroom",
+      "cadence": 7,
+      "lastDone": "2026-12-01T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 11,
+      "name": "Water the houseplants",
+      "room": "Living areas",
+      "cadence": 7,
+      "lastDone": "2026-11-29T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 12,
+      "name": "Empty bins & take out recycling",
+      "room": "Kitchen",
+      "cadence": 3,
+      "lastDone": "2026-12-02T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 13,
+      "name": "Clean the fridge & toss expired food",
+      "room": "Kitchen",
+      "cadence": 30,
+      "lastDone": "2026-11-11T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    },
+    {
+      "id": 14,
+      "name": "Wash windows & mirrors",
+      "room": "Whole home",
+      "cadence": 30,
+      "lastDone": "2026-11-15T22:00:00.000Z",
+      "doneThisVisit": false,
+      "doneBy": null
+    }
+  ],
+  "log": []
+}
